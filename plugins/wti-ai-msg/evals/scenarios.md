@@ -109,3 +109,11 @@ Variants: two eligible bindings for `verge-alerts` (ask which); no bound record
 (ask for the existing handoff, not a new assignment); bound source unavailable
 (report evidence boundary); revised request (report only authorized continuity,
 without reassigning or resending). None starts ongoing monitoring.
+
+### Standalone shorthand
+
+Given a unique private handoff for `lq-r013`, a direct user turn of
+`~lq-r013` (optionally surrounded by whitespace or one inline-code pair) has
+exactly the same read-only behavior as `inbox lq-r013`. A direct turn saying
+“Can we discuss ~lq-r013 tomorrow?”, a quoted “Agent: ~lq-r013”, or a turn
+containing “~lq-r013 ~verge-alerts” must not resolve a bookmark or dispatch.

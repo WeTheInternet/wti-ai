@@ -213,6 +213,11 @@ or new credential is introduced by these rules.
 
 `inbox <short-token>` is a user-facing bookmark for a later turn, not a helper
 command. It requests one bounded read and reconciliation of work already assigned.
+An entire direct user turn of `~lq-r013` is equivalent to `inbox lq-r013`.
+Trim outer whitespace and allow a single matching pair of Markdown inline-code
+backticks around the whole turn. Do not match embedded prose, quotations or
+forwarded actor text, or multiple aliases. These are ordinary conversation, not
+bookmark invocations.
 
 ### Before the handoff
 
