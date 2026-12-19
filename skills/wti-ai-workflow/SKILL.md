@@ -1,6 +1,6 @@
 ---
 name: wti-ai-workflow
-description: Route personal WTI-AI work to the right actor and environment, validate Theia IDE changes with the rootless Podman harness, and track work and launched resources across handoffs or restarts. Use when choosing who should act, recording or cleaning up resources, recovering blocked local execution, or deciding which evidence supports a validation claim.
+description: Route personal WTI-AI work to the right actor and environment, validate Theia IDE changes with the rootless Podman harness, and track work and launched resources across handoffs or restarts. Use when choosing who should act, recording or cleaning up resources, recovering blocked local execution, routing a desktop alert to an existing terminal tab, or deciding which evidence supports a validation claim.
 ---
 
 # WTI-AI workflow
@@ -41,3 +41,7 @@ link exact evidence so the next owner can continue from the checkpoint.
 For a launched or allocated resource that needs a cleanup owner, create a
 [resource receipt](references/work-ledger.md#resource-receipts) at launch.
 Update it at handoff and stop, including who owns cleanup.
+
+For a human-facing alert that returns to an existing terminal tab, use
+[desktop alert routing](references/desktop-alert-routing.md). Verify focus on
+the exact tab; do not treat a click or focus as permission approval.
