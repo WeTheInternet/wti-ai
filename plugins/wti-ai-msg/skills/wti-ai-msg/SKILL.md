@@ -24,7 +24,10 @@ For inbox checks and focused triage, use its reconciliation procedure: inspect
 relevant pending AND terminal work, all delivery observations and native receipts.
 A single helper status field is not the complete evidence record.
 
-For local foreground dispatch, read [local workflow](references/local-workflow.md).
+For local Codex delivery, including a coordinator running on the recipient’s
+verified host, read [local workflow](references/local-workflow.md). Use the
+native queue without resume for an authorized existing session; use the mailbox
+for durable requests and receipts.
 For a remote ChatGPT participant or private resource relay, read
 [ChatGPT workflow](references/chatgpt-workflow.md). Both use this same contract.
 
@@ -65,8 +68,10 @@ ownership are cooperative, not authentication or OS-enforced isolation.
 The CLI's `codex_tui` reader may have no host selector and address only its current
 app server. Inspect the desktop connector's actual host-aware schema when available.
 `thread not loaded` means that route did not resolve the target. On active-writer
-rejection, leave mail pending: do not interrupt, resume elsewhere, fork or replace
-a user-controlled driver, or inject terminal keystrokes.
+rejection, stop that send route. A separately verified non-resuming queue is a
+different route, not permission to bypass a policy denial or resend an ambiguous
+submission. Never interrupt, resume elsewhere, fork or replace a user-controlled
+driver, or inject terminal keystrokes.
 
 ## Send, ACK, finish
 

@@ -15,6 +15,40 @@ results or completion acceptance. A relay acting for another sender uses its own
 delivery record through `mailbox.py`; the dispatcher deliberately supports only
 the sender's own messages. Never clear `CODEX_THREAD_ID` to impersonate a sender.
 
+## Certify the same-host Codex queue
+
+A ChatGPT coordinator can use this route only through an authorized executor on
+the computer that owns the recipient's session, running under the correct
+Codex account. A host-aware read must match the existing UUID, host and workspace.
+A different machine, an unrelated daemon, or a session name alone is not proof.
+Recheck after changing the host, account, session or CLI build.
+
+1. Check the installed `codex --version` and `codex queue --help`. For the first
+   live proof, queue one explicitly authorized, fresh nonce-only ping from the
+   verified workspace. Use the verified binary and exact UUID. Do not use
+   `--resume`, change modes or touch the target terminal:
+   ```bash
+   /ABS/verified/codex queue --thread UUID --message 'Bot(Coordinator, Dot): Echo ACK <fresh nonce> only.'
+   ```
+2. Record the explicit queue receipt as admission. Independently read the
+   recipient's exact native thread for the ping and its fresh nonce echo. The
+   echo proves delivery to that session; it does not prove wake from offline,
+   behavior under a different active writer, or support on another host. If
+   admission or readback is uncertain, do not retry or switch to resume.
+3. Keep the evidence in the private role/route record: exact host and session,
+   CLI version, date, no-resume, queue receipt and recipient-authored ACK. Keep
+   real IDs and receipts out of skill packages. Prefer the adapter below for
+   substantive work: persist the assignment first and queue its locator. If
+   the shared exchange is not verified, use an authorized, reachable private
+   handoff as the durable source and queue only a concise notice or reference
+   in the existing session. Never let a queue receipt stand in for a mailbox ACK,
+   execution acceptance, or result.
+
+A connector refusal explicitly due to an active writer is not evidence that
+Codex's separate queue is unavailable. Do not retry the refused connector,
+circumvent a policy denial, or send a second copy of work whose admission is
+uncertain. No queue mode guarantees activation or installs a watcher.
+
 ## Read, select, dispatch once
 
 1. At sender startup/resume or a requested handoff, scan only the named exchange.
