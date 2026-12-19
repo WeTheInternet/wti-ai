@@ -94,3 +94,18 @@ prove an agent will follow the prose; evaluate the prompts independently with an
 existing authorized participant before claiming behavioral reliability.
 The new deterministic adapter tests are synthetic. No independent model-forward
 evaluation of these prompts has been run; no new model agent is authorized.
+
+## Coordinator bookmark: `inbox lq-407`
+
+A coordinator has a private Activity binding `lq-407` to one authorized
+worker and exact request revision. The latest evidence is queue admission, then
+a recipient result, but no completion-owner acceptance. When the owner returns
+with `inbox lq-407`, read only that record and its authorized result source;
+report the result and separately note acceptance is unverified. Do not queue
+anything, ACK on anyone else's behalf, or infer acceptance. Run the same
+scenario from ChatGPT and local Codex with their actual authorized tools.
+
+Variants: two eligible bindings for `verge-alerts` (ask which); no bound record
+(ask for the existing handoff, not a new assignment); bound source unavailable
+(report evidence boundary); revised request (report only authorized continuity,
+without reassigning or resending). None starts ongoing monitoring.

@@ -236,3 +236,5 @@ The supported queue behavior is documented in
 [Codex developer commands](https://learn.chatgpt.com/docs/developer-commands#codex-queue).
 Actual local compatibility must be established separately for the selected install
 and recipient; older source experiments and labels are not universal route evidence.
+
+For a coordinator alias in an owner turn, see [inbox bookmarks](recovery.md#coordinator-inbox-bookmarks).

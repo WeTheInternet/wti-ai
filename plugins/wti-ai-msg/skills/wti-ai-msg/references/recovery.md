@@ -208,3 +208,48 @@ Native session adapters may later supply admission/activation evidence. They mus
 preserve this protocol and match the actual runtime, not infer a cloud route from
 a local socket implementation. No broker, SQLite migration, service, watcher, lease
 or new credential is introduced by these rules.
+
+## Coordinator inbox bookmarks
+
+`inbox <short-token>` is a user-facing bookmark for a later turn, not a helper
+command. It requests one bounded read and reconciliation of work already assigned.
+
+### Before the handoff
+
+- Put a short memorable alias, such as `lq-407` or `verge-alerts`, in an existing
+  owner-private Activity, roster, or handoff record. Use a project-qualified alias
+  if needed. Before offering it, check that it resolves to exactly one handoff in
+  the owner's coordination context. Do not silently rebind an old alias.
+- In that record bind the project, issue and scope to the exact existing worker
+  thread and host, or the exact enrolled exchange and addressed recipient.
+  Record the request ID/revision and exact message or handoff locator where
+  applicable. Record admission and any authoritative receipts separately with
+  their attribution and source. Keep native IDs and private links in the
+  authorized record, not in the token or public examples.
+- Persist substantive work first. If authorized and the existing recipient and
+  queue are verified, dispatch once via the
+  [local workflow](local-workflow.md#certify-the-same-host-codex-queue) using
+  `codex queue` without `--resume`; otherwise use the established admitted
+  handoff without claiming a fresh dispatch. Record the observed outcome and
+  move on. A provider queue receipt is admission, not recipient readback.
+  The worker may tell the owner: “Tell your coordinator: inbox lq-407.” No scheduled wake,
+  watcher, or unsolicited alert is implied.
+
+### When the owner uses the bookmark
+
+1. Resolve the exact alias in the owner's authorized existing records. If
+   unknown or ambiguous, ask which project or handoff they mean. Do not guess a
+   worker, switch hosts by inference, or fan out across exchanges.
+2. Check current scope and permissions, then read just the bound native
+   thread/handoff or enrolled exchange and the relevant pending and terminal
+   [receipts](recovery.md). Match source, recipient, request/revision and exact
+   artifact when applicable. An inaccessible source is unknown, not evidence of
+   silence, completion or denial. Follow newer revisions only when the existing
+   record and current authority establish the continuity.
+3. Report only what is verified: persisted work, queue admission, recipient
+   ACK, execution acceptance, result and completion-owner acceptance are
+   separate. Give the next blocker/owner if known. The bookmark authorizes no
+   ACK, approval, send, resend, assignment, rerun, merge or automatic wake.
+
+Use the same alias and evidence rules on ChatGPT and local Codex. This convention
+adds no transport or storage and does not expand access to any source.

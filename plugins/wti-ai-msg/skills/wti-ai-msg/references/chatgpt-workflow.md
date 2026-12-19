@@ -152,3 +152,5 @@ For code review, use [pushed review](pushed-review.md): exact repository, issue/
 base/head SHAs, requirements revision, tests and gaps; severity/file/line/reason/
 reproduction or missing requirement in findings. Re-review fixes at the new SHA.
 Keep the proposed GitHub issue/PR/operations split a proposal until adopted.
+
+For a coordinator alias in an owner turn, see [inbox bookmarks](recovery.md#coordinator-inbox-bookmarks).

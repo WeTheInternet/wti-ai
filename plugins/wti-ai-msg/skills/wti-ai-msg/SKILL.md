@@ -35,7 +35,9 @@ With this skill selected, `check mail` requests one bounded reconciliation. In
 ChatGPT, follow [Check mail](references/chatgpt-workflow.md#check-mail-in-an-existing-conversation)
 for the bound conversation. In local Codex, run the read-only `reconcile` procedure
 for the enrolled exchange and report the evidence. Apply current user instructions
-before any further action.
+before any further action. A user turn of `inbox <short-token>` is a narrower
+[coordinator bookmark](references/recovery.md#coordinator-inbox-bookmarks): resolve the existing private
+handoff and read back just that work. It is not the mailbox command or a new send.
 
 ## Discover the actual route
 
